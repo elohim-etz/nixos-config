@@ -37,6 +37,9 @@ _: {
     mimeApps = {
       enable = true;
       defaultApplications = {
+        # File Manager
+        "inode/directory" = ["dev.noctalia.luciole.desktop"];
+
         # Images
         "image/png" = ["satty.desktop" "brave-origin.desktop"];
         "image/jpeg" = ["satty.desktop" "brave-origin.desktop"];
@@ -79,14 +82,6 @@ _: {
         "text/javascript" = ["dev.zed.Zed.desktop"];
         "application/json" = ["dev.zed.Zed.desktop"];
         "application/javascript" = ["dev.zed.Zed.desktop"];
-
-        # Archives
-        "application/zip" = ["org.gnome.Nautilus.desktop"];
-        "application/x-tar" = ["org.gnome.Nautilus.desktop"];
-        "application/x-bzip2" = ["org.gnome.Nautilus.desktop"];
-        "application/gzip" = ["org.gnome.Nautilus.desktop"];
-        "application/x-7z-compressed" = ["org.gnome.Nautilus.desktop"];
-        "application/x-rar" = ["org.gnome.Nautilus.desktop"];
 
         # Web
         "x-scheme-handler/http" = ["brave-origin.desktop"];

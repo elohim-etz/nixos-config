@@ -24,7 +24,7 @@
   # ── groups ───────────────────────────────────────────────────────────
   apps = {
     "Mod+T".spawn = ["kitty"];
-    "Mod+E".spawn = ["nautilus"];
+    "Mod+E".spawn = ["luciole"];
     "Mod+Y".spawn = ["kitty" "-e" "yazi"];
     "Mod+A".spawn = [
       "sh"

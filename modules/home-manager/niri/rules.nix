@@ -49,11 +49,6 @@ in {
       ]
       {open-maximized = true;}
     )
-    (windowRule [{app-id = "^org.gnome.Nautilus$";}] {
-      default-column-width.proportion = 0.5;
-      open-floating = false;
-      open-maximized = false;
-    })
 
     # ── floating utility windows ───────────────────────────────────────
     (

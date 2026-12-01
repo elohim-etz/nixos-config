@@ -34,7 +34,6 @@
     android-tools
 
     # Desktop / theming
-    nautilus
     tela-circle-icon-theme
     bibata-cursors
     awww
