@@ -16,6 +16,8 @@
       builders-use-substitutes = true;
       warn-dirty = false;
       log-lines = 30;
+
+      narinfo-cache-negative-ttl = "60";
     };
 
     optimise.automatic = true;
