@@ -68,7 +68,7 @@ in {
         always_show_status_bar = true;
         always_show_tab_bar = false;
         show_folder_in_title = true;
-        remember_folder_views = false;
+        remember_folder_views = true;
 
         # Sorting
         sort_by = "name";
