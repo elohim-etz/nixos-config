@@ -16,13 +16,13 @@
     btop
     fastfetch
 
-    # editors
+    # editor
     neovim
   ];
 
   shellHook = ''
     fastfetch
     echo ""
-    echo "→ Entered devshell: $DEVSHELL_NAME"
+    printf "→ Entered devshell: %s\n" "$DEVSHELL_NAME"
   '';
 }
