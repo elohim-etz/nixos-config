@@ -68,7 +68,11 @@ A modular, reproducible setup for a single laptop (`nixos`), built on `nixos-uns
 │       ├── waybar/  nixvim/  assets.nix  xdg.nix  packages.nix
 ├── overlays/                  # additions · modifications · stable · kernel · fixes
 ├── pkgs/                      # your own derivations (auto-discovered)
-├── devshells/                 # `nix develop .#kompile`
+├── devshells/
+│   ├── common.nix             # shared CLI tools and shell hook
+│   ├── default.nix            # NixOS configuration development tools
+│   ├── kompile.nix             # combined native build environment
+│   └── rust.nix                # dedicated Rust development environment
 ├── justfile                   # day-to-day commands
 └── .github/                   # CI, nightly lock update, dependabot
 ```
@@ -122,13 +126,18 @@ Common tasks are in the [`justfile`](./justfile) (`just` lists all).
 | `just fmt` | Format with alejandra |
 | `just gc` | Delete generations older than 30 days and optimise the store |
 
-Also available:
+Development shells share the CLI packages and shell hook from `devshells/common.nix`. Each shell adds only the tools needed for its purpose:
 
 ```bash
-nix develop            # tooling for this repo (alejandra, statix, deadnix, nixd, nix-update, cachix, nh)
-nix develop .#kompile  # native build environment (C/C++, Rust, Python)
-nix fmt                # formatter
+nix develop              # NixOS configuration tools + common CLI utilities
+nix develop .#rust       # Rust toolchain, rust-analyzer and native build tools
+nix develop .#kompile    # combined native build environment (C/C++, Rust, Python)
+nix fmt                  # formatter
 ```
+
+The Rust shell provides `rustc`, `cargo`, `rustfmt`, `clippy`, and `rust-analyzer`. It also exposes the Rust standard-library sources through `RUST_SRC_PATH`, enables backtraces by default, and includes C/C++ build tools commonly needed by crates with native dependencies. Add project-specific libraries such as OpenSSL or SQLite to a project shell rather than putting them in the shared base.
+
+To add another language environment later, create a file such as `devshells/python.nix`, import `common.nix`, and register it under `devShells` in `flake.nix`.
 
 ## Custom kernel
 
