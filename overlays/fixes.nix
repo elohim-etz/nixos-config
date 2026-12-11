@@ -7,17 +7,21 @@ final: prev: let
   };
 in {
   # Backport NixOS/nixpkgs#600519 until it is merged upstream.
-  stremio-linux-shell = prev.stremio-linux-shell.overrideAttrs (old: {
+  stremio-linux-shell = prev.stremio-linux-shell.overrideAttrs (finalAttrs: old: {
     version = "1.3.1";
 
     src = final.fetchFromGitHub {
       owner = "Stremio";
       repo = "stremio-linux-shell";
-      tag = "v1.3.1";
+      tag = "v${finalAttrs.version}";
       hash = "sha256-Yl1drUvBNkW8Wrqf222Mt+IX+ID56pxAmTOJLOEibXk=";
     };
 
-    cargoHash = "sha256-YeC1yrYQNnpIQt5iKX+Vr83BBY9Ff1TQ50AlchALqwY=";
+    # Rust deps must be re-vendored when src changes
+    cargoDeps = final.rustPlatform.fetchCargoVendor {
+      inherit (finalAttrs) pname version src;
+      hash = "sha256-YeC1yrYQNnpIQt5iKX+Vr83BBY9Ff1TQ50AlchALqwY=";
+    };
 
     patches = [
       (final.fetchpatch {
@@ -27,14 +31,24 @@ in {
       })
     ];
 
+    # Use a pinned server.js instead of downloading it during the build
     postPatch =
       (old.postPatch or "")
       + ''
-        # v1.3.1 downloads server.js during the build; use a pinned copy instead.
         cp ${serverJs} data/server.js
         mkdir -p target/server
         cp ${serverJs} target/server/server.js
         echo ${serverVersion} > target/server/server.version
       '';
+
+    # Fixes "GStreamer element appsink not found"
+    buildInputs =
+      (old.buildInputs or [])
+      ++ (with final.gst_all_1; [
+        gst-plugins-base
+        gst-plugins-good
+        gst-plugins-bad
+        gst-libav
+      ]);
   });
 }
