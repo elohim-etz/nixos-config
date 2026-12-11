@@ -66,6 +66,7 @@
     devShells = forAllSystems (pkgs: {
       default = import ./devshells/default.nix {inherit pkgs;};
       kompile = import ./devshells/kompile.nix {inherit pkgs;};
+      rust = import ./devshells/rust.nix {inherit pkgs;};
     });
 
     formatter = forAllSystems (pkgs: pkgs.alejandra);
@@ -82,4 +83,3 @@
       '';
     });
   };
-}
