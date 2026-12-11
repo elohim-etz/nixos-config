@@ -1,14 +1,40 @@
-# Let's keep it as a empty block
-_final: _prev: {
-  # somepkg = final.stable.somepkg;
-  #
-  # Patch from an unmerged nixpkgs/upstream PR:
-  # somepkg = _prev.somepkg.overrideAttrs (old: {
-  #   patches = (old.patches or []) ++ [
-  #     (final.fetchpatch {
-  #       url = "https://github.com/owner/repo/pull/123.patch";
-  #       hash = "sha256-...";
-  #     })
-  #   ];
-  # });
+final: prev: let
+  serverVersion = "v4.23.0";
+
+  serverJs = final.fetchurl {
+    url = "https://dl.strem.io/server/${serverVersion}/desktop/server.js";
+    hash = "sha256-Cmnf2sbgiEW6w8M/6Jwl8UyMKZ2PK7J0RXZJWmDcQ+g=";
+  };
+in {
+  # Backport NixOS/nixpkgs#600519 until it is merged upstream.
+  stremio-linux-shell = prev.stremio-linux-shell.overrideAttrs (old: {
+    version = "1.3.1";
+
+    src = final.fetchFromGitHub {
+      owner = "Stremio";
+      repo = "stremio-linux-shell";
+      tag = "v1.3.1";
+      hash = "sha256-Yl1drUvBNkW8Wrqf222Mt+IX+ID56pxAmTOJLOEibXk=";
+    };
+
+    cargoHash = "sha256-YeC1yrYQNnpIQt5iKX+Vr83BBY9Ff1TQ50AlchALqwY=";
+
+    patches = [
+      (final.fetchpatch {
+        name = "stremio-linux-shell-1.3.1-out-path.patch";
+        url = "https://raw.githubusercontent.com/3x0dio/nixpkgs/9c0d2054531ef425ba906aa119091035f94528c6/pkgs/by-name/st/stremio-linux-shell/out-path.patch";
+        hash = "sha256-8lORbhejLZrgqcma7pjvAGoyouJEivd4Ys0W65Pldqs=";
+      })
+    ];
+
+    postPatch =
+      (old.postPatch or "")
+      + ''
+        # v1.3.1 downloads server.js during the build; use a pinned copy instead.
+        cp ${serverJs} data/server.js
+        mkdir -p target/server
+        cp ${serverJs} target/server/server.js
+        echo ${serverVersion} > target/server/server.version
+      '';
+  });
 }
