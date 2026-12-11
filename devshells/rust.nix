@@ -4,20 +4,22 @@ in
   pkgs.mkShell {
     name = "rust";
 
-    packages = with pkgs; [
-      # Rust toolchain
-      rustc
-      cargo
-      rustfmt
-      clippy
-      rust-analyzer
+    packages = with pkgs;
+      [
+        # Rust toolchain
+        rustc
+        cargo
+        rustfmt
+        clippy
+        rust-analyzer
 
-      # Native build tools for crates with C/C++ dependencies
-      gcc
-      gnumake
-      cmake
-      pkg-config
-    ] ++ common.packages;
+        # Native build tools for crates with C/C++ dependencies
+        gcc
+        gnumake
+        cmake
+        pkg-config
+      ]
+      ++ common.packages;
 
     # Make Rust standard-library sources available to rust-analyzer.
     RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";

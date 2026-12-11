@@ -4,17 +4,19 @@ in
   pkgs.mkShell {
     name = "nixos-config";
 
-    packages = with pkgs; [
-      # nix development
-      just
-      alejandra
-      statix
-      deadnix
-      nixd
-      nix-update
-      cachix
-      nh
-    ] ++ common.packages;
+    packages = with pkgs;
+      [
+        # nix development
+        just
+        alejandra
+        statix
+        deadnix
+        nixd
+        nix-update
+        cachix
+        nh
+      ]
+      ++ common.packages;
 
     shellHook = ''
       export DEVSHELL_NAME="nixos-config"
