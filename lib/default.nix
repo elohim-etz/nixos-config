@@ -5,7 +5,7 @@
   inherit (inputs) nixpkgs home-manager;
   inherit (nixpkgs) lib;
 
-  systems = ["x86_64-linux"];
+  systems = ["x86_64-linux" "aarch64-linux"];
 
   pkgsFor = system:
     import nixpkgs {
@@ -64,13 +64,8 @@ in {
   # Standalone Home Manager (servers / non-NixOS)
   mkHome = {
     homePath,
-    system ? builtins.currentSystem or "x86_64-linux",
-    username ? let
-      u = builtins.getEnv "USER";
-    in
-      if u != ""
-      then u
-      else "user",
+    system ? "x86_64-linux",
+    username ? "naveen",
     extraModules ? [],
   }:
     home-manager.lib.homeManagerConfiguration {

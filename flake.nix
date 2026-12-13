@@ -60,6 +60,12 @@
       homePath = ./home/naveen/remote.nix;
     };
 
+    homeConfigurations.oracle = mylib.mkHome {
+      homePath = ./home/oracle;
+      system = "aarch64-linux";
+      username = "elohim";
+    };
+
     # My own derivations (pkgs/*) for CI to build/cache them individually
     packages = forAllSystems (pkgs: mylib.ownPackages pkgs);
 
