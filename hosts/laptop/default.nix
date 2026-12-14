@@ -1,6 +1,7 @@
 _: {
   imports = [
     ./hardware-configuration.nix
+    ../../modules/wireguard-oracle.nix
   ];
 
   my.kernel = {

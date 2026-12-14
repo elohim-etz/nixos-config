@@ -110,6 +110,9 @@
 
         code = "codium";
         zed = "zeditor";
+
+        vpn-on = "sudo systemctl stop wg-quick-oracle-dns && sudo systemctl start wg-quick-oracle-full";
+        vpn-off = "sudo systemctl stop wg-quick-oracle-full && sudo systemctl start wg-quick-oracle-dns";
       };
 
       plugins = [
