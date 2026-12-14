@@ -12,6 +12,7 @@
 
     # Extra packages only for this server (merged with remote.nix's list)
     packages = with pkgs; [
+      dig doggo tcpdump ncdu lazydocker
     ];
 
     shellAliases.hmu = "home-manager switch --flake github:elohim-etz/nixos-config#oracle --refresh --accept-flake-config -b hm-bak";
