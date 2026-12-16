@@ -1,5 +1,8 @@
-{config, pkgs, ...}:
-let
+{
+  config,
+  pkgs,
+  ...
+}: let
   vscode = import ../../../lib/vscode-config.nix {inherit pkgs;};
 in {
   home.packages = [pkgs.rscode];
