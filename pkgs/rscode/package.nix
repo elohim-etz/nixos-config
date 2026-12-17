@@ -19,17 +19,17 @@
   wayland,
   webkitgtk_4_1,
 }: let
-  version = "1.151.0.1";
+  version = "1.151.0.3";
 
   # Published Linux archive hashes from the v1.151.0.1 release.
   supportedSystems = {
     "x86_64-linux" = {
       arch = "x64";
-      hash = "sha256-UYFvtfjMixVCPEYmQtpZF7VyZ5U7B8/PvP65tK2vavE=";
+      hash = "sha256:f1c11e70d9857971323be5ad422f29fbeb831322c441c749c20f9b66b268187d";
     };
     "aarch64-linux" = {
       arch = "arm64";
-      hash = "sha256-uifVYwsru2kZgUDNOhCtNdMjJ2+RQpxPo/WpMGi4=";
+      hash = "sha256:a438f64f727537ef2547181235dcb095b2225dea6afadeb281951cab232bcc9f";
     };
   };
 
