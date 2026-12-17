@@ -21,7 +21,7 @@
 }: let
   version = "1.151.0.3";
 
-  # Published Linux archive hashes from the v1.151.0.1 release.
+  # Published Linux archive hashes from the upstream release metadata.
   supportedSystems = {
     "x86_64-linux" = {
       arch = "x64";
