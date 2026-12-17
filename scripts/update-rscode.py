@@ -34,14 +34,15 @@ def main() -> None:
             raise SystemExit(f"Upstream supplied an invalid SHA-256 hash for {system}.")
 
     content = PACKAGE.read_text()
+    version_pattern = r'(?m)^  version = "[^"]+";'
+    if re.search(version_pattern, content) is None:
+        raise SystemExit("Could not find the package version declaration.")
     updated = re.sub(
-        r'(?m)^  version = "[^"]+";',
+        version_pattern,
         f'  version = "{version}";',
         content,
         count=1,
     )
-    if updated == content:
-        raise SystemExit("Could not find the package version declaration.")
 
     for system in SYSTEMS:
         pattern = (
