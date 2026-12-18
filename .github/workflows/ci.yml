@@ -25,20 +25,41 @@ jobs:
         with:
           cachix-name: ${{ vars.CACHIX_CACHE_NAME }}
           cachix-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
-      # formatter + statix + deadnix (flake `checks`) and evaluation of every output
-      - run: nix flake check --print-build-logs
+
+      - name: Update flake inputs
+        run: nix flake update
+
+      # Formatter + statix + deadnix (flake checks)
+      # and evaluation of every output, using updated inputs.
+      - name: Check flake
+        run: nix flake check --print-build-logs
+
+      - name: Upload updated lockfile
+        uses: actions/upload-artifact@v4
+        with:
+          name: updated-flake-lock
+          path: flake.lock
+          if-no-files-found: error
+          retention-days: 1
 
   # Own job = it is pushed to the
-  # cache even if something later in the toplevel fails
+  # cache even if something later in the toplevel fails.
   kernel:
     needs: check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Download updated lockfile
+        uses: actions/download-artifact@v4
+        with:
+          name: updated-flake-lock
+          path: .
+
       - uses: ./.github/actions/setup-nix
         with:
           cachix-name: ${{ vars.CACHIX_CACHE_NAME }}
           cachix-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
+
       - name: Build kernel (all outputs)
         run: |
           nix build \
@@ -50,10 +71,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Download updated lockfile
+        uses: actions/download-artifact@v4
+        with:
+          name: updated-flake-lock
+          path: .
+
       - uses: ./.github/actions/setup-nix
         with:
           cachix-name: ${{ vars.CACHIX_CACHE_NAME }}
           cachix-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
+
       - name: Build NixOS system
         run: |
           nix build \
