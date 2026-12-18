@@ -38,6 +38,23 @@ jobs:
       - name: Update flake.lock
         run: nix flake update
 
+      - name: Update package sources
+        shell: bash
+        run: |
+          shopt -s nullglob
+          scripts=(scripts/update-*.py)
+
+          if (( ${#scripts[@]} == 0 )); then
+            echo "No package update scripts found."
+            exit 0
+          fi
+
+          for script in "${scripts[@]}"; do
+            echo "::group::Running ${script}"
+            python3 "${script}"
+            echo "::endgroup::"
+          done
+
       # - name: Update custom packages
       #   continue-on-error: true
       #   run: nix run nixpkgs#nix-update -- --flake stremio-linux-shell
@@ -58,9 +75,9 @@ jobs:
         if: github.ref == 'refs/heads/main'
         uses: peter-evans/create-pull-request@v8
         with:
-          commit-message: "flake.lock: update inputs"
-          title: "flake.lock: automated update"
-          body: "Automated `nix flake update`. Kernel and system built and cached."
+          commit-message: "chore: update flake inputs and package sources"
+          title: "Automated flake and package updates"
+          body: "Automated `nix flake update` and package source updates. Kernel and system built and cached."
           branch: automated/flake-update
           labels: |
             automated
