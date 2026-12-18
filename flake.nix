@@ -28,6 +28,7 @@
 
     luciole = {
       url = "github:noctalia-dev/luciole";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     disko = {

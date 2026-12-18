@@ -14,4 +14,6 @@
     playerctl
     pavucontrol
   ];
+
+  services.speechd.enable = false;
 }

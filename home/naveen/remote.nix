@@ -60,7 +60,7 @@
     curl
     wget
     aria2
-    speedtest-cli
+    ookla-speedtest
 
     # Git / development
     git
