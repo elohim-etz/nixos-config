@@ -64,8 +64,13 @@ in {
   # Standalone Home Manager (servers / non-NixOS)
   mkHome = {
     homePath,
-    system ? "x86_64-linux",
-    username ? "naveen",
+    system ? builtins.currentSystem or "x86_64-linux",
+    username ? let
+      u = builtins.getEnv "USER";
+    in
+      if u != ""
+      then u
+      else "user",
     extraModules ? [],
   }:
     home-manager.lib.homeManagerConfiguration {
