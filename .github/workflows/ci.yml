@@ -35,7 +35,7 @@ jobs:
         run: nix flake check --print-build-logs
 
       - name: Upload updated lockfile
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: updated-flake-lock
           path: flake.lock
