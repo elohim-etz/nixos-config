@@ -14,7 +14,7 @@ in {
     imagemagick
     chafa
     p7zip
-    unar
+    pkgs.stable.unar
     ouch
     jq
     fd
