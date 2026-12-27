@@ -1,12 +1,7 @@
-{
-  config,
-  pkgs,
-  ...
-}: {
-  programs.firefox = {
+{pkgs, ...}: {
+  programs.librewolf = {
     enable = true;
-    configPath = "${config.xdg.configHome}/mozilla/firefox";
-    package = pkgs.firefox;
+    package = pkgs.librewolf;
 
     policies = {
       DisableTelemetry = true;
@@ -97,6 +92,12 @@
       isDefault = true;
 
       settings = {
+        # LibreWolf defaults changed for daily use
+        "privacy.sanitizeOnShutdown" = false; # stay logged in
+        "privacy.resistFingerprinting" = false; # FPP below stays on
+        "webgl.disabled" = false; # maps, 3D sites
+        # "media.eme.enabled" = true; # DRM: Netflix, Spotify web
+
         # Custom preferences
         "browser.compactmode.show" = true;
         "browser.uidensity" = 1;
