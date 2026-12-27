@@ -113,6 +113,8 @@
 
         vpn-on = "sudo systemctl stop wg-quick-oracle-dns && sudo systemctl start wg-quick-oracle-full";
         vpn-off = "sudo systemctl stop wg-quick-oracle-full && sudo systemctl start wg-quick-oracle-dns";
+        dns-nextdns = "sudo systemctl stop wg-quick-oracle-dns wg-quick-oracle-full; sudo resolvectl dns wlp0s20f3 45.90.28.0#8d4376.dns.nextdns.io 2a07:a8c0::#8d4376.dns.nextdns.io 45.90.30.0#8d4376.dns.nextdns.io 2a07:a8c1::#8d4376.dns.nextdns.io; sudo resolvectl dnsovertls wlp0s20f3 yes; sudo resolvectl default-route wlp0s20f3 yes";
+        dns-oracle = "sudo systemctl start wg-quick-oracle-dns";
       };
 
       plugins = [
